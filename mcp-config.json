@@ -1,0 +1,13 @@
+{
+  "_说明": "这是给 TeleAgent（或其他支持 MCP 的客户端）用的 MCP 服务器配置样例。把 args 里的 mcp_server.py 换成本机绝对路径更稳妥。",
+  "mcpServers": {
+    "zhitu-zhiban": {
+      "command": "python",
+      "args": [
+        "mcp_server.py"
+      ],
+      "env": {},
+      "description": "职途智伴：简历诊断、模拟面试、角色隔离记忆、运行数据"
+    }
+  }
+}

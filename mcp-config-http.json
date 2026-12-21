@@ -1,0 +1,11 @@
+{
+  "_说明": "扣子（Coze）等只支持 HTTP 的平台使用本配置。请先把 url 换成你的公网地址（内网穿透得到的 https 域名），TOKEN 换成你在 .env 里设置的 MCP_HTTP_TOKEN。",
+  "mcpServers": {
+    "zhitu-zhiban": {
+      "url": "https://把你的公网域名替换到这里/mcp",
+      "headers": {
+        "Authorization": "Bearer 把你在.env里设置的MCP_HTTP_TOKEN替换到这里"
+      }
+    }
+  }
+}

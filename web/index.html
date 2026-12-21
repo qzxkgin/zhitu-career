@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>职途智伴 · 就业能力提升智能体</title>
+<style>
+  :root{
+    --bg:#0b1020; --bg2:#121a33; --card:#161f3d; --line:#26315a;
+    --txt:#e8ecff; --dim:#93a0c8; --brand:#5b8cff; --brand2:#7c5cff;
+    --ok:#3ddc97; --warn:#ffb454; --bad:#ff6b7a;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1200px 600px at 20% -10%,#1b2a5c 0%,var(--bg) 55%);
+    color:var(--txt);font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+    min-height:100vh}
+  header{display:flex;align-items:center;gap:14px;padding:18px 28px;border-bottom:1px solid var(--line)}
+  .logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--brand),var(--brand2));
+    display:grid;place-items:center;font-weight:700;font-size:18px}
+  h1{font-size:18px;margin:0;font-weight:600}
+  .sub{color:var(--dim);font-size:12px;margin-top:2px}
+  .badge{margin-left:auto;font-size:12px;padding:6px 12px;border-radius:20px;
+    border:1px solid var(--line);background:#0f1730;color:var(--dim)}
+  .badge b{color:var(--ok)}
+  nav{display:flex;gap:8px;padding:16px 28px 0}
+  nav button{background:transparent;border:1px solid var(--line);color:var(--dim);
+    padding:9px 18px;border-radius:10px;cursor:pointer;font-size:14px}
+  nav button.on{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;border-color:transparent}
+  main{padding:20px 28px 60px;display:grid;gap:18px}
+  .grid2{display:grid;grid-template-columns:1fr 1.15fr;gap:18px;align-items:start}
+  /* 必须显式声明：作者样式的 display 会覆盖浏览器默认的 [hidden]{display:none} */
+  [hidden]{display:none !important}
+  @media(max-width:1000px){.grid2{grid-template-columns:1fr}}
+  .card{background:linear-gradient(180deg,var(--card),#131b36);border:1px solid var(--line);
+    border-radius:16px;padding:18px}
+  .card h2{font-size:15px;margin:0 0 12px;font-weight:600;display:flex;align-items:center;gap:8px}
+  .card h2 span{font-size:11px;color:var(--dim);font-weight:400}
+  textarea,input,select{width:100%;background:#0e1630;border:1px solid var(--line);color:var(--txt);
+    border-radius:10px;padding:10px 12px;font-size:13px;font-family:inherit;outline:none}
+  textarea{min-height:210px;resize:vertical;line-height:1.7}
+  textarea:focus,input:focus{border-color:var(--brand)}
+  .row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;align-items:center}
+  .row>input{flex:1;min-width:150px}
+  button.primary{background:linear-gradient(135deg,var(--brand),var(--brand2));border:none;color:#fff;
+    padding:11px 22px;border-radius:10px;cursor:pointer;font-size:14px;font-weight:600}
+  button.ghost{background:#0e1630;border:1px solid var(--line);color:var(--txt);
+    padding:10px 16px;border-radius:10px;cursor:pointer;font-size:13px}
+  button:disabled{opacity:.5;cursor:not-allowed}
+  .hint{color:var(--dim);font-size:12px;margin-top:8px;line-height:1.6}
+  .score-wrap{display:flex;gap:22px;align-items:center;margin-bottom:16px}
+  .ring{width:112px;height:112px;border-radius:50%;display:grid;place-items:center;
+    background:conic-gradient(var(--brand) calc(var(--p)*1%),#1b2547 0)}
+  .ring i{width:88px;height:88px;border-radius:50%;background:#111a35;display:grid;place-items:center;
+    font-style:normal;font-size:26px;font-weight:700}
+  .grade{font-size:15px;font-weight:600;margin-bottom:6px}
+  .meta{color:var(--dim);font-size:12px;line-height:1.8}
+  .dim{margin-bottom:11px}
+  .dim .t{display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:5px}
+  .dim .t em{font-style:normal;color:var(--dim)}
+  .track{height:8px;background:#1b2547;border-radius:6px;overflow:hidden}
+  .fill{height:100%;border-radius:6px;background:linear-gradient(90deg,var(--brand),var(--brand2));
+    transition:width .6s ease}
+  .sug{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;background:#101835}
+  .sug b{font-size:13px;display:block;margin-bottom:7px}
+  .sug .ln{font-size:12.5px;color:var(--dim);line-height:1.7}
+  .sug code{background:#0b1226;padding:2px 6px;border-radius:6px;color:#ffd9a0}
+  .chat{max-height:330px;overflow:auto;display:flex;flex-direction:column;gap:10px;padding-right:4px}
+  .msg{max-width:82%;padding:10px 13px;border-radius:12px;font-size:13px;line-height:1.7}
+  .msg.q{background:#1a2450;border:1px solid var(--line);align-self:flex-start}
+  .msg.a{background:linear-gradient(135deg,#2b3f7d,#3a2f6d);align-self:flex-end}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+  .stat{background:#101835;border:1px solid var(--line);border-radius:12px;padding:14px}
+  .stat b{display:block;font-size:24px;margin-bottom:4px}
+  .stat span{color:var(--dim);font-size:12px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line)}
+  th{color:var(--dim);font-weight:500;font-size:12px}
+  .pill{display:inline-block;padding:2px 9px;border-radius:20px;font-size:11px;
+    background:#1b2547;color:var(--dim)}
+  .loading{color:var(--warn);font-size:12.5px;margin-top:8px}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">职</div>
+  <div>
+    <h1>职途智伴 · 就业能力提升智能体</h1>
+    <div class="sub">简历可信诊断 · 模拟面试追问 · 角色隔离记忆　v1.0</div>
+  </div>
+  <div class="badge" id="mode">诊断模式：<b>服务未连接</b></div>
+</header>
+
+<nav>
+  <button class="on" data-tab="diagnose">简历诊断</button>
+  <button data-tab="interview">模拟面试</button>
+  <button data-tab="data">数据看板</button>
+</nav>
+
+<main>
+  <!-- 简历诊断 -->
+  <section id="tab-diagnose" class="grid2">
+    <div class="card">
+      <h2>① 简历输入 <span>支持粘贴文本、上传 txt / md / pdf</span></h2>
+      <textarea id="resume" placeholder="把你的简历粘贴到这里，或点击下方按钮上传文件。
+系统会在本地自动脱敏手机号、邮箱、身份证号后再送入模型。"></textarea>
+      <div class="row">
+        <input id="job" list="jobPresets" placeholder="目标岗位（不填按计算机通用岗评分）">
+        <datalist id="jobPresets">
+          <option value="Python 后端开发实习生"></option>
+          <option value="Java 后端开发实习生"></option>
+          <option value="前端开发实习生"></option>
+          <option value="算法/机器学习实习生"></option>
+          <option value="测试开发实习生"></option>
+          <option value="数据分析实习生"></option>
+          <option value="嵌入式开发实习生"></option>
+          <option value="运维/DevOps 实习生"></option>
+        </datalist>
+        <input id="user" placeholder="称呼（可选）" style="max-width:190px">
+      </div>
+      <div class="row">
+        <button class="primary" id="btnDiag">开始诊断</button>
+        <input type="file" id="file" accept=".txt,.md,.pdf" hidden>
+        <button class="ghost" id="btnFile">上传简历文件</button>
+        <button class="ghost" id="btnSample">载入示例简历</button>
+      </div>
+      <div class="hint">敏感信息在你的浏览器里就已掩码，服务端会再脱敏一次；报告保存在 out/ 目录。（PDF 文件需由服务端解析，如需完全避免原文传输，可复制文本后粘贴。）</div>
+      <div class="loading" id="diagMsg" hidden></div>
+    </div>
+
+    <div class="card">
+      <h2>② 诊断结果 <span>分数由本地规则引擎给出，可复现；建议可叠加真实大模型</span></h2>
+      <div id="emptyTip" class="hint">还没有结果。点击左侧“开始诊断”。</div>
+      <div id="result" hidden>
+        <div class="score-wrap">
+          <div class="ring" id="ring" style="--p:0"><i id="score">0</i></div>
+          <div>
+            <div class="grade" id="grade">—</div>
+            <div class="meta" id="statsTxt"></div>
+            <div class="meta" id="privacyTxt"></div>
+          </div>
+        </div>
+        <div id="dims"></div>
+        <h2 style="margin-top:18px">③ 逐条改写建议</h2>
+        <div id="sugs"></div>
+        <div id="llmBox" hidden>
+          <h2 style="margin-top:18px">④ 大模型点评</h2>
+          <div class="sug" id="llmTxt" style="white-space:pre-wrap"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 模拟面试 -->
+  <section id="tab-interview" hidden class="grid2">
+    <div class="card">
+      <h2>面试设置</h2>
+      <div class="row"><input id="iJob" list="jobPresets" placeholder="目标岗位（不填按计算机通用岗评分）"></div>
+      <div class="row">
+        <button class="primary" id="btnStart">开始模拟面试</button>
+        <button class="ghost" id="btnFinish" disabled="">结束并复盘</button>
+      </div>
+      <div class="hint">面试官只能读取 interviewer 角色分片里的问答历史，看不到学生分片与导师点评。</div>
+      <h2 style="margin-top:18px">复盘</h2>
+      <div id="reviewBox" class="hint">面试结束后点击“结束并复盘”。</div>
+    </div>
+    <div class="card">
+      <h2>对话区 <span id="turnTxt"></span></h2>
+      <div class="chat" id="chat"></div>
+      <div class="row">
+        <input id="answer" placeholder="输入你的回答，回车发送" disabled="">
+        <button class="primary" id="btnSend" disabled="">发送</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 数据看板 -->
+  <section id="tab-data" hidden class="grid2">
+    <div class="card">
+      <h2>运行统计 <span>由系统逐次自动记录</span></h2>
+      <div class="stats" id="statsGrid"></div>
+      <div class="row"><button class="ghost" id="btnRefresh">刷新统计</button></div>
+      <div class="hint">数据来源：data/logs/usage.jsonl 逐条追加。</div>
+    </div>
+    <div class="card">
+      <h2>角色隔离记忆 <span>分片物理隔离，支持按需遗忘</span></h2>
+      <table>
+        <thead><tr><th>角色</th><th>记忆条数</th><th>操作</th></tr></thead>
+        <tbody id="memBody"></tbody>
+      </table>
+      <div class="hint">对应政策第十六条“安全屏障”：数据最小化、可删除、可审计。</div>
+    </div>
+  </section>
+</main>
+
+<script>
+const $ = s => document.querySelector(s);
+
+// 浏览器端预脱敏：数据离开这台电脑之前，先把敏感信息掩码掉。
+// 服务端还会再脱敏一次（幂等，不冲突），这是纵深防护。
+function maskLocal(text){
+  return String(text == null ? "" : text)
+    // 手机号 → 138****5678
+    .replace(/(^|\D)(1[3-9]\d{9})(?!\d)/g,
+             (m, p1, p2) => p1 + p2.slice(0, 3) + "****" + p2.slice(-4))
+    // 邮箱 → z***@example.com
+    .replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g,
+             m => m.charAt(0) + "***@" + m.split("@")[1])
+    // 身份证号（18 位）→ 110101********1234
+    .replace(/(^|\D)(\d{17}[\dXx])(?!\d)/g,
+             (m, p1, p2) => p1 + p2.slice(0, 6) + "********" + p2.slice(-4))
+    // 银行卡等 16-19 位长数字 → 6222********1234
+    .replace(/(^|\D)(\d{16,19})(?!\d)/g,
+             (m, p1, p2) => p1 + p2.slice(0, 4) + "********" + p2.slice(-4));
+}
+
+// localStorage 在 file:// 协议或隐私模式下会抛异常；若不兜住，脚本会在此中断，
+// 导致后面所有按钮的事件绑定都不执行（表现为按钮点了没反应）。
+function readUser(){
+  try{
+    const v = localStorage.getItem("zt_user");
+    if(v) return v;
+    const nv = "user-" + Math.random().toString(36).slice(2,7);
+    localStorage.setItem("zt_user", nv);
+    return nv;
+  }catch(e){
+    return "user-" + Math.random().toString(36).slice(2,7);
+  }
+}
+const me = readUser();
+// 不把随机标识写进输入框：那串字符对同学没有意义，会被误以为是需要填写的账号。
+// 输入框留空时，后端将其记为 anonymous。
+
+// 直接双击文件打开时，接口一律调不通，先给出明确指引
+if(location.protocol === "file:"){
+  const warn = document.createElement("div");
+  warn.style.cssText = "background:#7a2b2b;color:#ffe0e0;padding:12px 28px;font-size:13px;line-height:1.75";
+  warn.innerHTML = "<b>打开方式不对</b>：当前是以文件方式打开（file://），所有接口都无法调用。"
+    + "请先运行 <code>启动网页端.cmd</code>，然后在浏览器访问 <code>http://127.0.0.1:8765</code>。";
+  document.body.insertBefore(warn, document.body.firstChild);
+}
+
+async function post(path, body){
+  const r = await fetch(path, {method:"POST", headers:{"Content-Type":"application/json"},
+    body: JSON.stringify(body||{})});
+  return await r.json();
+}
+
+document.querySelectorAll("nav button").forEach(b=>{
+  b.onclick = ()=>{
+    document.querySelectorAll("nav button").forEach(x=>x.classList.remove("on"));
+    b.classList.add("on");
+    ["diagnose","interview","data"].forEach(t=>{
+      const el = $("#tab-"+t);
+      if(!el) return;
+      const show = (t === b.dataset.tab);
+      el.hidden = !show;
+      el.style.display = show ? "" : "none";   // 双保险：即使 CSS 覆盖了 hidden 也能切换
+    });
+    if(b.dataset.tab === "data") loadData();
+  };
+});
+
+// 健康检查
+(async ()=>{
+  try{
+    const h = await (await fetch("/api/health")).json();
+    $("#mode").innerHTML = "诊断模式：<b>" + (h.llm ? "真实大模型" : "本地规则引擎（未配置 Key）") + "</b>";
+    // 局域网访问时，数据看板（记忆分片与统计）只对服务所在电脑开放
+    if(!h.local){
+      const dataBtn = document.querySelector('nav button[data-tab="data"]');
+      if(dataBtn) dataBtn.style.display = "none";
+      const banner = document.createElement("div");
+      banner.style.cssText = "background:#1d3a5c;color:#cfe3ff;padding:10px 28px;font-size:13px;line-height:1.7";
+      banner.innerHTML = "局域网访问模式：可使用<b>简历诊断</b>与<b>模拟面试</b>；"
+        + "数据看板与记忆分片仅对服务所在电脑开放。";
+      document.body.insertBefore(banner, document.body.firstChild);
+    }
+  }catch(e){
+    $("#mode").innerHTML = "诊断模式：<b>服务未连接</b>";
+    if(location.protocol !== "file:"){
+      const warn = document.createElement("div");
+      warn.style.cssText = "background:#6b4a12;color:#ffe9c2;padding:12px 28px;font-size:13px;line-height:1.75";
+      warn.innerHTML = "无法连接本地服务。请先双击运行 <code>启动网页端.cmd</code>，然后刷新本页。";
+      document.body.insertBefore(warn, document.body.firstChild);
+    }
+  }
+})();
+
+// —— 诊断 ——
+$("#btnDiag").onclick = async ()=>{
+  const text = $("#resume").value.trim();
+  if(text.length < 30){ alert("简历内容太短，至少 30 个字"); return; }
+  $("#diagMsg").hidden = false; $("#diagMsg").textContent = "诊断中，请稍候…";
+  $("#btnDiag").disabled = true;
+  try{
+    const r = await post("/api/diagnose", {resume_text:maskLocal(text), job:$("#job").value, user:$("#user").value});
+    if(r.error){ $("#diagMsg").textContent = "出错：" + r.error; return; }
+    render(r);
+    $("#diagMsg").textContent = "完成。报告已保存：" + r.report_path;
+  }catch(e){
+    $("#diagMsg").textContent = "请求失败：" + e;
+  }finally{
+    $("#btnDiag").disabled = false;
+  }
+};
+
+function render(r){
+  $("#emptyTip").hidden = true; $("#result").hidden = false;
+  $("#score").textContent = r.total_score;
+  $("#ring").style.setProperty("--p", Math.min(100, r.total_score));
+  $("#grade").textContent = "评级：" + r.grade;
+  $("#statsTxt").textContent = "正文 " + r.stats.chars + " 字 / " + r.stats.lines + " 行　目标岗位：" + (r.job || "未填写（按通用岗评分）") + (r.user ? "　记录编号：" + r.user : "");
+  $("#privacyTxt").textContent = "本地脱敏 " + r.privacy.total + " 处";
+  $("#dims").innerHTML = r.dimensions.map(d=>{
+    const p = Math.round(d.score / d.max * 100);
+    return '<div class="dim"><div class="t"><span>'+d.name+'</span><em>'+d.score+' / '+d.max+'　'+d.detail+'</em></div>'
+      + '<div class="track"><div class="fill" style="width:'+p+'%"></div></div></div>';
+  }).join("");
+  $("#sugs").innerHTML = r.suggestions.map((s,i)=>
+    '<div class="sug"><b>'+(i+1)+'. '+s.issue+'</b>'
+    + '<div class="ln">原文：<code>'+escapeHtml(s.before)+'</code></div>'
+    + '<div class="ln">建议：'+escapeHtml(s.after)+'</div></div>').join("");
+  if(r.llm_review){ $("#llmBox").hidden = false; $("#llmTxt").textContent = r.llm_review; }
+  else { $("#llmBox").hidden = true; }
+}
+
+function escapeHtml(s){ return String(s).replace(/[&<>]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c])); }
+
+$("#btnSample").onclick = async ()=>{
+  const r = await (await fetch("/samples/sample_resume.md")).text().catch(()=> "");
+  if(r && r.trim()){ $("#resume").value = r; }
+  else { alert("示例简历请到 samples/sample_resume.md 手动复制；或直接粘贴你自己的简历。"); }
+};
+
+$("#btnFile").onclick = ()=> $("#file").click();
+$("#file").onchange = async ()=>{
+  const f = $("#file").files[0]; if(!f) return;
+  $("#diagMsg").hidden = false; $("#diagMsg").textContent = "解析文件：" + f.name;
+  try{
+    let r;
+    if(f.name.toLowerCase().endsWith(".pdf")){
+      const b64 = await new Promise(res=>{
+        const fr = new FileReader();
+        fr.onload = ()=> res(String(fr.result).split(",")[1]);
+        fr.readAsDataURL(f);
+      });
+      r = await post("/api/upload", {filename:f.name, content_base64:b64});
+    } else {
+      const txt = await f.text();
+      $("#resume").value = txt;
+      $("#diagMsg").textContent = "已载入 " + f.name;
+      return;
+    }
+    if(r.error){ $("#diagMsg").textContent = "解析失败：" + r.error; return; }
+    $("#resume").value = r.text;
+    $("#diagMsg").textContent = "已解析 " + f.name + "，检出敏感信息 " + r.privacy.total + " 处";
+  }catch(e){ $("#diagMsg").textContent = "解析失败：" + e; }
+};
+
+// —— 面试 ——
+function bubble(cls, text){
+  const d = document.createElement("div");
+  d.className = "msg " + cls; d.textContent = text;
+  $("#chat").appendChild(d); $("#chat").scrollTop = 1e6;
+}
+
+$("#btnStart").onclick = async ()=>{
+  $("#chat").innerHTML = "";
+  const r = await post("/api/interview/start", {job:$("#iJob").value,
+    resume_text: maskLocal($("#resume").value) || "（未提供简历，使用通用问题）", user:me});
+  bubble("q", r.question);
+  $("#turnTxt").textContent = "第 " + r.turn + " / " + r.total + " 轮　模式：" + (r.mode === "api" ? "真实大模型" : "本地规则");
+  $("#answer").disabled = false; $("#btnSend").disabled = false; $("#btnFinish").disabled = false;
+  $("#answer").focus();
+};
+
+$("#btnSend").onclick = sendAnswer;
+$("#answer").onkeydown = e => { if(e.key === "Enter") sendAnswer(); };
+
+async function sendAnswer(){
+  const t = $("#answer").value.trim(); if(!t) return;
+  bubble("a", t); $("#answer").value = "";
+  const r = await post("/api/interview/answer", {user:me, answer:t});
+  if(r.finished){
+    bubble("q", "本轮面试到此结束，可以点击“结束并复盘”。");
+    $("#btnSend").disabled = true;
+    $("#turnTxt").textContent = "已完成 " + r.total + " 轮";
+    return;
+  }
+  bubble("q", r.question);
+  $("#turnTxt").textContent = "第 " + r.turn + " / " + r.total + " 轮";
+}
+
+$("#btnFinish").onclick = async ()=>{
+  const r = await post("/api/interview/review", {user:me});
+  $("#reviewBox").innerHTML = "<b>共 " + r.turns + " 轮，平均回答 " + r.avg_answer_chars + " 字</b><br>"
+    + escapeHtml(r.review).replace(/\n/g, "<br>");
+  loadData();
+};
+
+// —— 数据看板 ——
+async function loadData(){
+  const s = await (await fetch("/api/stats")).json();
+  const cards = [
+    ["累计事件", s.events_total], ["诊断次数", s.diagnose_count],
+    ["面试轮次", s.interview_turns], ["按需遗忘", s.forget_count],
+    ["独立会话", s.sessions],
+    ["评分均值", s.avg_score === null ? "—" : s.avg_score],
+    ["评分提升", s.score_gain === null ? "—" : ("+" + s.score_gain)]
+  ];
+  $("#statsGrid").innerHTML = cards.map(([k,v])=>
+    '<div class="stat"><b>'+v+'</b><span>'+k+'</span></div>').join("");
+
+  const m = await (await fetch("/api/memory")).json();
+  $("#memBody").innerHTML = Object.entries(m.roles).map(([role,n])=>
+    '<tr><td>'+role+'</td><td>'+n+'</td><td><button class="ghost" data-role="'+role+'">清空该角色</button></td></tr>'
+  ).join("");
+  $("#memBody").querySelectorAll("button").forEach(b=>{
+    b.onclick = async ()=>{
+      await post("/api/memory/forget", {role:b.dataset.role});
+      loadData();
+    };
+  });
+}
+
+$("#btnRefresh").onclick = loadData;
+</script>
+
+
+<footer style="text-align:center;padding:20px 12px 28px;font-size:12px;color:#93a0c8;letter-spacing:.02em">
+  <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener" style="color:#93a0c8;text-decoration:none" onmouseover="this.style.color='#e8ecff'" onmouseout="this.style.color='#93a0c8'">鲁ICP备2026075338号-1</a>
+</footer>
+</body></html>
